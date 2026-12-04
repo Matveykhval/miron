@@ -3,170 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Push-up schema maker</title>
+<title>Push-up Plan: meer push-ups in 10 weken</title>
+<meta name="description" content="Vul in hoeveel push-ups je nu kunt en krijg een schema op maat met sets, herhalingen en testweken.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE: direct, motivating, plain Dutch for anyone who wants more push-ups
-   IDEA: a training card from a gym wall: fill in your numbers, get your card
-   PICTURE: the form beside a live result: big end-goal number and the week-by-week card
-   COLOUR and TYPE: deep navy, white, one hot orange accent; Barlow Condensed numbers + Barlow
-   LAYOUT: title, then form + live result side by side above 860px, stacked on phones */
-:root{color-scheme:light dark;--bg:light-dark(#f2f5f9,#0a1422);--card:light-dark(#fff,#12223a);--ink:light-dark(#0c1a2b,#eaf2fb);--mute:light-dark(#5a6b80,#9fb3c9);--line:light-dark(#d6e0ea,#22384f);--navy:#0f2c50;--acc:#ff6a1a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,14px) 56px}
-h1,h2,.num{font-family:"Barlow Condensed",Barlow,sans-serif}
-h1{font-size:clamp(36px,6vw,52px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
-h2{font-size:24px;margin:0 0 12px;line-height:1.1}
-.muted{color:var(--mute);font-size:14px}
-button,input,select{font:inherit;color:inherit}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
+<header class="bar"><div class="wrap">
+  <a class="logo" href="index.html">Push-up Plan</a>
+  <nav aria-label="Hoofdmenu">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="schema.html">Schema</a>
+    <a href="techniek.html">Techniek</a>
+  </nav>
+</div></header>
 
-<header>
-  <h1>Meer push-ups in een paar weken</h1>
-  <p style="margin:0;max-width:62ch">Vul in hoeveel push-ups je nu kunt en krijg meteen een schema dat bij jou past: hoeveel sets, hoeveel herhalingen en wanneer je test.</p>
-</header>
-
-<style>
-.main{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:24px}
-@media(min-width:860px){.main{grid-template-columns:minmax(0,340px) minmax(0,1fr)}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-.f{display:block;margin-bottom:14px}
-.f span{display:block;font-weight:600;margin-bottom:4px}
-.f input,.f select{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
-.f small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
-.seg{display:flex;gap:6px}
-.seg button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:600}
-.seg button.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.chk{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-height:44px}
-.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--acc);flex:none}
-</style>
-<div class="main">
-<form class="card" id="form" novalidate>
-  <h2>Jouw gegevens</h2>
-  <label class="f"><span>Max push-ups in één keer</span><input id="max" type="number" inputmode="numeric" min="0" max="200" value="10"><small>Alleen goede push-ups tellen: borst bijna op de grond, armen helemaal uit.</small></label>
-  <label class="f"><span>Gewicht (kg)</span><input id="kg" type="number" inputmode="decimal" min="25" max="250" placeholder="bijv. 70"><small>Niet verplicht. Laat zien hoeveel kilo je per push-up duwt.</small></label>
-  <label class="f"><span>Leeftijd</span><input id="age" type="number" inputmode="numeric" min="8" max="99" placeholder="bijv. 16"></label>
-  <div class="f"><span>Trainingen per week</span><div class="seg" id="days"><button type="button" data-v="2">2</button><button type="button" data-v="3" class="on">3</button><button type="button" data-v="4">4</button></div></div>
-  <div class="f"><span>Hoe lang</span><div class="seg" id="weeks"><button type="button" data-v="6">6 wk</button><button type="button" data-v="8">8 wk</button><button type="button" data-v="10" class="on">10 wk</button><button type="button" data-v="12">12 wk</button></div></div>
-  <label class="chk"><input type="checkbox" id="inj"> <span>Ik heb (of had kort geleden) een blessure aan schouder, pols, elleboog of sleutelbeen</span></label>
-</form>
-
-<style>
-.res{display:flex;flex-direction:column;gap:18px}
-.hero{background:var(--navy);color:#fff;border:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-.hero .lab{color:#c7dbf1;font-size:14px}
-.hero .num{font-size:clamp(44px,8vw,64px);font-weight:700;line-height:1}
-.hero .num.acc{color:var(--acc)}
-.warn{background:#ffe3d3;color:#6b2300;border-radius:14px;padding:14px 16px}
-.warn strong{display:block}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:13px;color:var(--mute);font-weight:600}
-td.n{font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:700;white-space:nowrap}
-tr.test td{background:color-mix(in srgb,var(--acc) 12%,transparent)}
-tr.test td.n{color:var(--acc)}
-.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
-.tools button{min-height:44px;border-radius:12px;border:1px solid var(--acc);background:var(--acc);color:#fff;font-weight:700;padding:0 18px;cursor:pointer}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-family:Barlow,sans-serif;font-size:13px;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
-</style>
-<section class="res" aria-live="polite">
-  <div class="card hero">
-    <div><div class="lab">Start per set</div><div class="num" id="hStart">–</div></div>
-    <div><div class="lab">Laatste week per set</div><div class="num" id="hEnd">–</div></div>
-    <div><div class="lab">Verwachte max aan het eind</div><div class="num acc" id="hGoal">–</div></div>
+<main>
+<section><div class="wrap hero">
+  <div>
+    <h1>Hoeveel push-ups kun jij over 10 weken?</h1>
+    <p style="margin-top:18px">Je vult één getal in. Daarna weet je waar je kunt komen en wat je elke training doet.</p>
   </div>
-  <div id="notes"></div>
-  <div class="card">
-    <h2 id="planTitle">Je schema</h2>
-    <p class="muted" id="planSub"></p>
-    <table class="stack"><thead><tr><th>Week</th><th>Per training</th><th>Extra</th></tr></thead><tbody id="tb"></tbody></table>
-    <div class="tools"><button type="button" id="copy">Kopieer schema</button><span class="muted" id="copied"></span></div>
+  <div class="try">
+    <label for="heroMax">Mijn max push-ups in één keer</label>
+    <input id="heroMax" type="number" inputmode="numeric" min="0" max="200" value="10">
+    <div class="big" id="heroGoal" aria-live="polite">–</div>
+    <p class="muted">Verwachte max na 10 weken. Een schatting: iedereen gaat in een ander tempo vooruit.</p>
+    <a class="btn" id="heroLink" href="schema.html">Maak mijn schema</a>
   </div>
-  <div class="card">
-    <h2>Zo doe je het goed</h2>
-    <ul style="margin:0;padding-left:20px">
-      <li>Lichaam recht als een plank, ellebogen schuin naar achteren (ongeveer 45°).</li>
-      <li>Rust 1 à 2 minuten tussen de sets. Train nooit twee dagen achter elkaar tot je niet meer kunt.</li>
-      <li>Lukt een week niet, doe die week dan nog een keer. Dat is normaal.</li>
-      <li>Spierpijn is normaal. Scherpe pijn in een gewricht niet: stop dan.</li>
-      <li>Slaap genoeg en eet gewoon goed, dan herstellen je spieren sneller.</li>
-    </ul>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Zo werkt het</h2>
+  <ol class="steps">
+    <li><h3>Test jezelf</h3><p>Doe zoveel goede push-ups als je kunt, met je borst bijna op de grond en je armen helemaal uit.</p></li>
+    <li><h3>Vul je getal in</h3><p>Kies hoe vaak je per week traint en hoeveel weken je wilt volhouden.</p></li>
+    <li><h3>Train en vink af</h3><p>Elke week heeft vaste sets. Elke twee weken test je opnieuw en zie je of het werkt.</p></li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <div class="links">
+    <a href="schema.html"><h3>Schema maken</h3><p class="muted" style="margin:0">Vul je gegevens in en krijg je schema week voor week.</p></a>
+    <a href="techniek.html"><h3>Techniek leren</h3><p class="muted" style="margin:0">Hoe doe je een push-up goed, en wat als je er nog geen kunt?</p></a>
   </div>
-</section>
-</div>
-<p class="muted" style="margin-top:28px">De verwachte max is een schatting: iedereen gaat in een ander tempo vooruit. Dit schema vervangt geen advies van een arts of fysiotherapeut.</p>
-</div>
+</div></section>
+</main>
 
-<script>
-{
-const $=id=>document.getElementById(id);
-const st={days:3,weeks:10};
-const DAYNAMES={2:'di en vr',3:'ma, wo en vr',4:'ma, di, do en vr'};
-let lastText='';
-
-try{const o=JSON.parse(localStorage.getItem('pushupMaker')||'null');if(o){if(o.max!=null)$('max').value=o.max;if(o.kg)$('kg').value=o.kg;if(o.age)$('age').value=o.age;if(o.days)st.days=o.days;if(o.weeks)st.weeks=o.weeks;$('inj').checked=!!o.inj;}}catch(e){}
-function segSync(){for(const [id,k] of [['days','days'],['weeks','weeks']])for(const b of $(id).children){const on=+b.dataset.v===st[k];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);}}
-
-function build(){
-  const max=Math.max(0,Math.min(200,parseInt($('max').value,10)||0));
-  const kg=parseFloat($('kg').value)||0,age=parseInt($('age').value,10)||0,inj=$('inj').checked;
-  const W=st.weeks,D=st.days;
-  const knees=max<5;
-  const ref=knees?Math.max(6,max*3):max;          // knee push-ups: roughly 3x as many as full ones
-  const base=Math.max(3,Math.round(ref*0.6));
-  const inc=ref<15?1:ref<35?2:3;
-  const tests=[];for(let w=2;w<=W;w+=2)tests.push(w);
-  const rows=[];
-  for(let w=1;w<=W;w++){
-    const sets=w<=2?4:5,reps=base+(w-1)*inc,test=tests.includes(w);
-    let extra='';
-    if(w>=3&&w%2===1)extra='Negatives: 2 × '+Math.min(8,3+Math.floor(w/3))+' (3–5 tellen omlaag zakken)';
-    else if(w>=4&&w%2===0)extra='Incline: 2 × '+(Math.round(reps*1.3))+' (handen op een bank)';
-    rows.push({w,sets,reps,test,extra});
-  }
-  const lo=Math.round(max*1.5+W),hi=Math.round(max*1.8+W*1.5);
-  $('hStart').textContent=rows[0].sets+' × '+rows[0].reps;
-  $('hEnd').textContent=rows[W-1].sets+' × '+rows[W-1].reps;
-  $('hGoal').textContent=knees?'5–10':lo+'–'+hi;
-  $('planTitle').textContent='Je schema: '+W+' weken, '+D+'× per week';
-  $('planSub').textContent='Train op '+DAYNAMES[D]+'. '+(knees?'Doe de sets met push-ups op je knieën. Probeer bij elke test of je al gewone push-ups kunt.':'De laatste training van elke oranje week is een test: zoveel mogelijk goede push-ups in één keer.');
-
-  const tb=$('tb');tb.innerHTML='';
-  for(const r of rows){
-    const tr=document.createElement('tr');if(r.test)tr.className='test';
-    const c1=document.createElement('td');c1.textContent='Week '+r.w+(r.test?' · test':'');
-    const c2=document.createElement('td');c2.className='n';c2.textContent=r.sets+' × '+r.reps+(knees?' (knieën)':'');
-    const c3=document.createElement('td');c3.textContent=r.extra||(r.w<=2?'Rustig beginnen, techniek eerst':'');
-    tr.append(c1,c2,c3);tb.appendChild(tr);
-  }
-
-  const notes=[];
-  if(inj)notes.push(['Eerst even checken','Met een (oude) blessure kun je beter eerst je arts of fysio vragen of push-ups mogen. Begin dan met push-ups tegen de muur of met je handen op een tafel, en stop meteen bij pijn op de plek van de blessure.']);
-  if(age&&age<14)notes.push(['Voor jonge sporters','Push-ups met je eigen gewicht zijn prima op jouw leeftijd. Houd het leuk, let op goede techniek en train nooit door pijn heen.']);
-  if(knees)notes.push(['Je begint op je knieën','Met minder dan 5 gewone push-ups bouw je sneller kracht op met knie-push-ups. Zodra je er 5 gewone kunt, maak je een nieuw schema.']);
-  const box=$('notes');box.innerHTML='';
-  if(kg>0){notes.push(['Wat je duwt','Bij een gewone push-up duw je ongeveer '+Math.round(kg*0.64)+' kg omhoog: zo\'n 64% van je gewicht. Op je knieën is dat ongeveer '+Math.round(kg*0.49)+' kg.']);}
-  for(const [t,b] of notes){const d=document.createElement('div');d.className=t==='Wat je duwt'?'card':'warn';const s=document.createElement('strong');s.textContent=t;const p=document.createElement('div');p.textContent=b;d.append(s,p);box.appendChild(d);}
-  box.style.display=notes.length?'flex':'none';box.style.flexDirection='column';box.style.gap='12px';
-
-  lastText='Mijn push-up schema ('+W+' weken, '+D+'× per week: '+DAYNAMES[D]+')\nStart-max: '+max+'\n\n'+rows.map(r=>'Week '+r.w+': '+r.sets+' × '+r.reps+(knees?' (knieën)':'')+(r.extra?' + '+r.extra:'')+(r.test?' — TEST op laatste training':'')).join('\n');
-  try{localStorage.setItem('pushupMaker',JSON.stringify({max,kg:kg||'',age:age||'',days:D,weeks:W,inj}));}catch(e){}
-}
-
-for(const id of ['days','weeks'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;st[id]=+b.dataset.v;segSync();build();});
-$('form').addEventListener('input',build);
-$('form').addEventListener('submit',e=>e.preventDefault());
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lastText);$('copied').textContent='Gekopieerd!';}catch(e){$('copied').textContent='Kopiëren lukte niet. Selecteer de tabel en kopieer zelf.';}});
-segSync();build();
-}
-</script>
+<footer><div class="wrap muted">Dit schema vervangt geen advies van een arts of fysiotherapeut. Heb je een blessure? Vraag het eerst na.</div></footer>
+<script src="script.js"></script>
 </body>
 </html>
