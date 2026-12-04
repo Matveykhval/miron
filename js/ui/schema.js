@@ -199,9 +199,14 @@ export function initSchemaPage() {
         btn.setAttribute("aria-checked", String(opt.value === currentPick));
         btn.dataset.choiceValue = String(opt.value);
 
+        const radioIndicator = document.createElement("span");
+        radioIndicator.className = "option-radio";
+        radioIndicator.setAttribute("aria-hidden", "true");
+
         const labelSpan = document.createElement("span");
+        labelSpan.className = "option-label";
         labelSpan.textContent = opt.label;
-        btn.append(labelSpan);
+        btn.append(radioIndicator, labelSpan);
 
         if (opt.hint) {
           const sub = document.createElement("span");
@@ -257,7 +262,6 @@ export function initSchemaPage() {
     const step = WIZARD_STEPS[stepIndex];
     state.answers[step.key] = value;
 
-    // Keep existing progress trimmed to the selected week count
     if (step.key === "weeks") {
       state.done = sanitizeDoneMap(state.done, value);
     }
@@ -285,7 +289,7 @@ export function initSchemaPage() {
     if (prefersReducedMotion()) {
       finish();
     } else {
-      window.setTimeout(finish, 220);
+      window.setTimeout(finish, 180);
     }
   };
 
@@ -332,11 +336,10 @@ export function initSchemaPage() {
     if (els.hEnd) els.hEnd.textContent = plan.endSummary;
     if (els.hGoal) els.hGoal.textContent = plan.estimatedGoal;
 
-    // Render notes
     if (els.notes) {
       const noteNodes = plan.notes.map((note) => {
         const div = document.createElement("div");
-        div.className = `notice ${note.severity === "warn" ? "notice-warn" : "notice-info"}`;
+        div.className = note.severity === "warn" ? "callout callout-warn" : "callout";
         const strong = document.createElement("strong");
         strong.textContent = `${note.title}: `;
         div.append(strong, document.createTextNode(note.body));
@@ -345,7 +348,6 @@ export function initSchemaPage() {
       els.notes.replaceChildren(...noteNodes);
     }
 
-    // Render table rows
     if (els.tb) {
       const fragment = document.createDocumentFragment();
 

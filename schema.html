@@ -7,7 +7,7 @@
   <meta name="description" content="Beantwoord zes korte vragen en krijg een push-up schema op maat met sets, herhalingen en testweken.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="schema">
@@ -18,34 +18,35 @@
     <section class="section">
       <div class="container">
         <noscript>
-          <div class="notice notice-warn" role="alert">
+          <div class="callout callout-warn" role="alert">
             <strong>JavaScript vereist:</strong> Zet JavaScript aan om je persoonlijke schema te berekenen en op te slaan.
           </div>
         </noscript>
 
-        <div id="storageAlert" class="notice notice-warn" role="status" hidden></div>
+        <div id="storageAlert" class="callout callout-warn" role="status" hidden></div>
 
         <!-- Stap-voor-stap vragenlijst -->
         <div class="wizard" id="wiz">
-          <div class="wizard-header">
-            <p class="eyebrow" id="stepCounter">Vraag 1 van 6</p>
-            <h1 class="sr-only">Push-up schema maken</h1>
-          </div>
-
           <div class="wizard-top">
             <button class="icon-btn" id="back" type="button" aria-label="Vorige vraag" hidden>
               <span aria-hidden="true">←</span>
             </button>
-            <div
-              class="progress-track"
-              id="prog"
-              role="progressbar"
-              aria-label="Voortgang vragenlijst"
-              aria-valuemin="0"
-              aria-valuemax="100"
-              aria-valuenow="0"
-            >
-              <div class="progress-fill" id="bar"></div>
+            <div class="wizard-progress">
+              <div class="wizard-progress-meta">
+                <h1 class="sr-only">Push-up schema maken</h1>
+                <span class="label-meta mono" id="stepCounter">Vraag 1 van 6</span>
+              </div>
+              <div
+                class="progress-track"
+                id="prog"
+                role="progressbar"
+                aria-label="Voortgang vragenlijst"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div class="progress-fill" id="bar"></div>
+              </div>
             </div>
           </div>
 
@@ -61,7 +62,6 @@
         <div id="result" class="plan-result" hidden>
           <div class="plan-header">
             <div>
-              <p class="eyebrow">Jouw trainingsschema</p>
               <h1 id="planTitle" class="section-title">Je schema</h1>
               <p class="lead" id="planSub"></p>
             </div>
@@ -70,28 +70,28 @@
             </div>
           </div>
 
-          <div class="stats-grid" aria-label="Overzicht cijfers">
-            <div class="stat-card">
-              <span class="metric-label">Start per set</span>
-              <div class="stat-value" id="hStart">–</div>
+          <div class="metrics-strip" aria-label="Overzicht cijfers">
+            <div class="metric-cell">
+              <span class="label-meta">Start per set</span>
+              <div class="metric-value mono" id="hStart">–</div>
             </div>
-            <div class="stat-card">
-              <span class="metric-label">Laatste week per set</span>
-              <div class="stat-value" id="hEnd">–</div>
+            <div class="metric-cell">
+              <span class="label-meta">Laatste week per set</span>
+              <div class="metric-value mono" id="hEnd">–</div>
             </div>
-            <div class="stat-card stat-card-accent">
-              <span class="metric-label">Verwachte max aan het eind</span>
-              <div class="stat-value" id="hGoal">–</div>
+            <div class="metric-cell metric-cell-emphasis">
+              <span class="label-meta">Verwachte max aan het eind</span>
+              <div class="metric-value mono" id="hGoal">–</div>
             </div>
           </div>
 
           <div id="notes" class="notes-stack" aria-label="Belangrijke aandachtspunten"></div>
 
-          <div class="surface-card schedule-card">
+          <div class="panel schedule-panel">
             <div class="schedule-meta">
               <div class="schedule-progress-copy">
-                <span class="metric-label">Voortgang</span>
-                <strong id="progressText">0 van 0 weken voltooid</strong>
+                <span class="label-meta">Voortgang</span>
+                <strong class="mono" id="progressText">0 van 0 weken voltooid</strong>
               </div>
               <div
                 class="progress-track progress-track-sm"
@@ -121,14 +121,14 @@
             </div>
 
             <div class="toolbar">
-              <div class="toolbar-primary">
+              <div class="toolbar-group">
                 <button class="btn btn-primary" type="button" id="copy">Kopieer schema</button>
                 <button class="btn btn-secondary" type="button" id="print">Print</button>
                 <button class="btn btn-secondary" type="button" id="exportJson">Exporteer back-up</button>
               </div>
-              <div class="toolbar-danger">
-                <button class="btn btn-ghost-danger" type="button" id="resetProgress">Voortgang resetten</button>
-                <button class="btn btn-ghost-danger" type="button" id="resetAll">Nieuw schema</button>
+              <div class="toolbar-group">
+                <button class="btn btn-text-danger" type="button" id="resetProgress">Voortgang resetten</button>
+                <button class="btn btn-text-danger" type="button" id="resetAll">Nieuw schema</button>
               </div>
             </div>
             <p class="status-line" id="statusMsg" role="status" aria-live="polite"></p>

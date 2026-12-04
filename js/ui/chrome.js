@@ -25,11 +25,7 @@ export function mountChrome(activePage) {
     const brand = document.createElement("a");
     brand.className = "brand";
     brand.href = "index.html";
-
-    const mark = document.createElement("span");
-    mark.className = "brand-mark";
-    mark.setAttribute("aria-hidden", "true");
-    brand.append(mark, document.createTextNode("Push-up Plan"));
+    brand.textContent = "Push-up Plan";
 
     const nav = document.createElement("nav");
     nav.className = "site-nav";
