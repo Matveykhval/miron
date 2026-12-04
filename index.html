@@ -1,57 +1,104 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Push-up Plan: meer push-ups in 10 weken</title>
-<meta name="description" content="Vul in hoeveel push-ups je nu kunt en krijg een schema op maat met sets, herhalingen en testweken.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Push-up Plan — Meer push-ups in 10 weken</title>
+  <meta name="description" content="Vul in hoeveel push-ups je nu kunt en krijg een persoonlijk schema met sets, herhalingen en testweken.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-<header class="bar"><div class="wrap">
-  <a class="logo" href="index.html">Push-up Plan</a>
-  <nav aria-label="Hoofdmenu">
-    <a href="index.html" aria-current="page">Home</a>
-    <a href="schema.html">Schema</a>
-    <a href="techniek.html">Techniek</a>
-  </nav>
-</div></header>
+<body data-page="home">
+  <a class="skip-link" href="#main-content">Direct naar inhoud</a>
+  <header id="site-header" class="site-header"></header>
 
-<main>
-<section><div class="wrap hero">
-  <div>
-    <h1>Hoeveel push-ups kun jij over 10 weken?</h1>
-    <p style="margin-top:18px">Je vult één getal in. Daarna weet je waar je kunt komen en wat je elke training doet.</p>
-  </div>
-  <div class="try">
-    <label for="heroMax">Mijn max push-ups in één keer</label>
-    <input id="heroMax" type="number" inputmode="numeric" min="0" max="200" value="10">
-    <div class="big" id="heroGoal" aria-live="polite">–</div>
-    <p class="muted">Verwachte max na 10 weken. Een schatting: iedereen gaat in een ander tempo vooruit.</p>
-    <a class="btn" id="heroLink" href="schema.html">Maak mijn schema</a>
-  </div>
-</div></section>
+  <main id="main-content" tabindex="-1">
+    <section class="section hero-section" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Persoonlijk trainingsschema</p>
+          <h1 id="hero-title" class="display-title">Hoeveel push-ups kun jij over 10 weken?</h1>
+          <p class="lead">Je vult één getal in. Daarna weet je waar je kunt komen en precies wat je elke training doet.</p>
+          <div class="hero-meta" aria-label="Kenmerken">
+            <span>Op basis van jouw max</span>
+            <span>Elke 2 weken een test</span>
+            <span>100% op je eigen apparaat</span>
+          </div>
+        </div>
 
-<section><div class="wrap">
-  <h2>Zo werkt het</h2>
-  <ol class="steps">
-    <li><h3>Test jezelf</h3><p>Doe zoveel goede push-ups als je kunt, met je borst bijna op de grond en je armen helemaal uit.</p></li>
-    <li><h3>Vul je getal in</h3><p>Kies hoe vaak je per week traint en hoeveel weken je wilt volhouden.</p></li>
-    <li><h3>Train en vink af</h3><p>Elke week heeft vaste sets. Elke twee weken test je opnieuw en zie je of het werkt.</p></li>
-  </ol>
-</div></section>
+        <div class="surface-card estimator-card">
+          <div class="field-group">
+            <label class="field-label" for="heroMax">Mijn max push-ups in één keer</label>
+            <input
+              id="heroMax"
+              class="input-large"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              max="200"
+              value="10"
+              aria-describedby="heroGoalHint"
+            >
+          </div>
 
-<section><div class="wrap">
-  <div class="links">
-    <a href="schema.html"><h3>Schema maken</h3><p class="muted" style="margin:0">Vul je gegevens in en krijg je schema week voor week.</p></a>
-    <a href="techniek.html"><h3>Techniek leren</h3><p class="muted" style="margin:0">Hoe doe je een push-up goed, en wat als je er nog geen kunt?</p></a>
-  </div>
-</div></section>
-</main>
+          <div class="estimator-output">
+            <span class="metric-label">Verwachte max na 10 weken</span>
+            <output id="heroGoal" class="metric-hero" for="heroMax" aria-live="polite">25–33</output>
+            <p id="heroGoalHint" class="text-muted">Een schatting: iedereen gaat in een ander tempo vooruit.</p>
+          </div>
 
-<footer><div class="wrap muted">Dit schema vervangt geen advies van een arts of fysiotherapeut. Heb je een blessure? Vraag het eerst na.</div></footer>
-<script src="script.js"></script>
+          <a class="btn btn-primary btn-block" id="heroLink" href="schema.html?max=10">Maak mijn schema</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-bordered" aria-labelledby="how-it-works-title">
+      <div class="container">
+        <p class="eyebrow">Methode</p>
+        <h2 id="how-it-works-title" class="section-title">Zo werkt het</h2>
+        <ol class="steps-grid">
+          <li class="step-item">
+            <span class="step-number" aria-hidden="true">01</span>
+            <h3>Test jezelf</h3>
+            <p>Doe zoveel goede push-ups als je kunt, met je borst bijna op de grond en je armen helemaal uit.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-number" aria-hidden="true">02</span>
+            <h3>Vul je getal in</h3>
+            <p>Kies hoe vaak je per week traint en hoeveel weken je wilt volhouden.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-number" aria-hidden="true">03</span>
+            <h3>Train en vink af</h3>
+            <p>Elke week heeft vaste sets. Elke twee weken test je opnieuw en zie je of het werkt.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-bordered" aria-label="Verder lezen">
+      <div class="container">
+        <div class="action-cards">
+          <a class="action-card" href="schema.html">
+            <span class="eyebrow">Stap voor stap</span>
+            <h3>Schema maken</h3>
+            <p class="text-muted">Vul je gegevens in en krijg je schema week voor week.</p>
+            <span class="action-arrow" aria-hidden="true">Start vragenlijst →</span>
+          </a>
+          <a class="action-card" href="techniek.html">
+            <span class="eyebrow">Uitvoering &amp; varianten</span>
+            <h3>Techniek leren</h3>
+            <p class="text-muted">Hoe doe je een push-up goed, en wat als je er nog geen kunt?</p>
+            <span class="action-arrow" aria-hidden="true">Bekijk gids →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
