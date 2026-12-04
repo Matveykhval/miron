@@ -1,4 +1,4 @@
-import { DAY_SCHEDULES, MAX_PUSHUPS_RANGE } from "../../wizard-steps.js";
+import { DAY_SCHEDULES, MAX_PUSHUPS_RANGE } from "./wizard-steps.js";
 
 /**
  * @typedef {Object} PlanAnswers
