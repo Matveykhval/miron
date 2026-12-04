@@ -1,6 +1,5 @@
 "use strict";
 const $ = id => document.getElementById(id);
-const DAYNAMES = { 2: "di en vr", 3: "ma, wo en vr", 4: "ma, di, do en vr" };
 
 function estimate(max, weeks) {
   if (max < 5) return "5–10";
@@ -20,40 +19,103 @@ function initHome() {
   update();
 }
 
-/* ---------- Schema generator ---------- */
+/* ---------- Schema: step-by-step wizard ---------- */
 function initSchema() {
-  const form = $("form");
-  if (!form) return;
-  const st = { days: 3, weeks: 10 };
-  let lastText = "";
-  let done = {};
+  if (!$("wiz")) return;
 
+  const STEPS = [
+    { k: "max", type: "num", min: 0, max: 200, def: 10, q: "Hoeveel goede push-ups kun je in één keer?", hint: "Borst bijna op de grond, armen helemaal uit. Doe nu een test en tel." },
+    { k: "age", type: "choice", q: "Hoe oud ben je?", opts: [[12, "Jonger dan 14"], [16, "14 tot 17"], [30, "18 tot 39"], [50, "40 of ouder"]] },
+    { k: "kg", type: "num", min: 25, max: 250, def: 70, skip: true, q: "Wat is je gewicht in kilo?", hint: "Dan laten we zien hoeveel kilo je per push-up duwt. Dit mag je overslaan." },
+    { k: "days", type: "choice", q: "Hoe vaak per week wil je trainen?", opts: [[2, "2 keer", "di en vr"], [3, "3 keer", "ma, wo en vr"], [4, "4 keer", "ma, di, do en vr"]] },
+    { k: "weeks", type: "choice", q: "Hoe lang wil je doorgaan?", opts: [[6, "6 weken"], [8, "8 weken"], [10, "10 weken"], [12, "12 weken"]] },
+    { k: "inj", type: "choice", q: "Heb je een blessure aan je schouder, pols, elleboog of sleutelbeen?", hint: "Ook als je er kort geleden een had.", opts: [[0, "Nee"], [1, "Ja"]] }
+  ];
+  const DAYNAMES = { 2: "di en vr", 3: "ma, wo en vr", 4: "ma, di, do en vr" };
+
+  let ans = {}, done = {}, i = 0, pick, lastText = "";
   try {
-    const o = JSON.parse(localStorage.getItem("pushupPlan") || "null");
-    if (o) {
-      if (o.max != null) $("max").value = o.max;
-      if (o.kg) $("kg").value = o.kg;
-      if (o.age) $("age").value = o.age;
-      if (o.days) st.days = o.days;
-      if (o.weeks) st.weeks = o.weeks;
-      $("inj").checked = !!o.inj;
-      done = o.done || {};
-    }
+    const o = JSON.parse(localStorage.getItem("pushupPlan2") || "null");
+    if (o) { ans = o.ans || {}; done = o.done || {}; }
   } catch (e) {}
-  const q = new URLSearchParams(location.search).get("max");
-  if (q !== null && /^\d+$/.test(q)) $("max").value = Math.min(200, +q);
+  const save = () => { try { localStorage.setItem("pushupPlan2", JSON.stringify({ ans, done })); } catch (e) {} };
+  const view = name => { $("wiz").hidden = name !== "wiz"; $("result").hidden = name !== "result"; window.scrollTo(0, 0); };
 
-  function sync() {
-    for (const id of ["days", "weeks"])
-      for (const b of $(id).children) b.setAttribute("aria-pressed", +b.dataset.v === st[id]);
+  /* --- questions --- */
+  function renderStep() {
+    const s = STEPS[i], cur = ans[s.k];
+    pick = (cur === undefined || (s.skip && cur === 0)) ? (s.type === "num" ? s.def : undefined) : cur;
+
+    let body;
+    if (s.type === "num") {
+      body = '<div class="stepper"><button type="button" data-d="-1" aria-label="Eén minder">−</button>' +
+        '<input id="num" type="number" inputmode="numeric" min="' + s.min + '" max="' + s.max + '" value="' + pick + '" aria-label="' + s.q + '">' +
+        '<button type="button" data-d="1" aria-label="Eén meer">+</button></div><p class="err muted" id="err"></p>';
+    } else {
+      body = '<div class="opts">' + s.opts.map(o =>
+        '<button type="button" class="opt" data-v="' + o[0] + '" aria-pressed="' + (o[0] === pick) + '"><span>' + o[1] + "</span>" + (o[2] ? "<small>" + o[2] + "</small>" : "") + "</button>"
+      ).join("") + "</div>";
+    }
+    $("stage").innerHTML = '<div class="step"><h2 tabindex="-1">' + s.q + "</h2>" + (s.hint ? '<p class="muted">' + s.hint + "</p>" : "") + body + "</div>";
+
+    const pct = Math.round(i / STEPS.length * 100);
+    $("bar").style.width = pct + "%";
+    $("prog").setAttribute("aria-valuenow", pct);
+    $("back").hidden = i === 0;
+    $("skip").hidden = !s.skip;
+    $("next").textContent = i === STEPS.length - 1 ? "Maak mijn schema" : "Doorgaan";
+    $("next").disabled = pick === undefined;
+    $("stage").querySelector("h2").focus({ preventScroll: true });
+
+    if (s.type === "num") {
+      const input = $("num");
+      const set = v => {
+        const n = parseInt(v, 10);
+        const ok = n >= s.min && n <= s.max;
+        pick = ok ? n : undefined;
+        $("next").disabled = !ok;
+        $("err").textContent = ok ? "" : "Vul een getal in van " + s.min + " tot " + s.max + ".";
+      };
+      input.addEventListener("input", () => set(input.value));
+      input.addEventListener("keydown", e => { if (e.key === "Enter" && !$("next").disabled) $("next").click(); });
+      $("stage").querySelectorAll("[data-d]").forEach(b => b.addEventListener("click", () => {
+        const n = Math.max(s.min, Math.min(s.max, (parseInt(input.value, 10) || 0) + +b.dataset.d));
+        input.value = n;
+        set(n);
+      }));
+    } else {
+      $("stage").querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+        pick = +b.dataset.v;
+        $("stage").querySelectorAll(".opt").forEach(x => x.setAttribute("aria-pressed", x === b));
+        $("next").disabled = false;
+      }));
+    }
+  }
+
+  function advance(v) {
+    ans[STEPS[i].k] = v;
+    save();
+    if (i < STEPS.length - 1) { i++; renderStep(); return; }
+    done = {};
+    save();
+    $("bar").style.width = "100%";
+    $("prog").setAttribute("aria-valuenow", 100);
+    setTimeout(showResult, 350);
+  }
+
+  $("next").addEventListener("click", () => { if (pick !== undefined) advance(pick); });
+  $("skip").addEventListener("click", () => advance(0));
+  $("back").addEventListener("click", () => { if (i > 0) { i--; renderStep(); } });
+
+  /* --- result --- */
+  function showResult() {
+    build();
+    view("result");
   }
 
   function build() {
-    const max = Math.max(0, Math.min(200, parseInt($("max").value, 10) || 0));
-    const kg = parseFloat($("kg").value) || 0;
-    const age = parseInt($("age").value, 10) || 0;
-    const inj = $("inj").checked;
-    const W = st.weeks, D = st.days;
+    const max = ans.max, kg = ans.kg || 0, age = ans.age, inj = !!ans.inj;
+    const W = ans.weeks, D = ans.days;
     const knees = max < 5;
     const ref = knees ? Math.max(6, max * 3) : max; // knee push-ups: about 3x as many
     const base = Math.max(3, Math.round(ref * 0.6));
@@ -107,7 +169,7 @@ function initSchema() {
 
     const notes = [];
     if (inj) notes.push(["Eerst even checken", "Met een (oude) blessure vraag je eerst je arts of fysio of push-ups mogen. Begin dan met push-ups tegen de muur of met je handen op een tafel en stop meteen bij pijn op de plek van de blessure."]);
-    if (age && age < 14) notes.push(["Voor jonge sporters", "Push-ups met je eigen gewicht zijn prima op jouw leeftijd. Let op goede techniek en train nooit door pijn heen."]);
+    if (age < 14) notes.push(["Voor jonge sporters", "Push-ups met je eigen gewicht zijn prima op jouw leeftijd. Let op goede techniek en train nooit door pijn heen."]);
     if (knees) notes.push(["Je begint op je knieën", "Met minder dan 5 gewone push-ups bouw je sneller kracht op met knie-push-ups. Kun je er 5 gewone? Maak dan een nieuw schema."]);
     if (kg > 0) notes.push(["Wat je duwt", "Bij een gewone push-up duw je ongeveer " + Math.round(kg * 0.64) + " kg omhoog. Op je knieën is dat ongeveer " + Math.round(kg * 0.49) + " kg."]);
     const box = $("notes");
@@ -123,36 +185,26 @@ function initSchema() {
 
     lastText = "Mijn push-up schema (" + W + " weken, " + D + "× per week: " + DAYNAMES[D] + ")\nStart-max: " + max + "\n\n" +
       rows.map(r => "Week " + r.w + ": " + r.sets + " × " + r.reps + (knees ? " (knieën)" : "") + (r.extra ? " + " + r.extra : "") + (r.test ? " | TEST" : "")).join("\n");
-    save();
   }
 
-  function save() {
-    try {
-      localStorage.setItem("pushupPlan", JSON.stringify({
-        max: $("max").value, kg: $("kg").value, age: $("age").value,
-        days: st.days, weeks: st.weeks, inj: $("inj").checked, done
-      }));
-    } catch (e) {}
-  }
-
-  for (const id of ["days", "weeks"])
-    $(id).addEventListener("click", e => {
-      const b = e.target.closest("[data-v]");
-      if (!b) return;
-      st[id] = +b.dataset.v;
-      done = {};
-      sync();
-      build();
-    });
-  form.addEventListener("input", build);
-  form.addEventListener("submit", e => e.preventDefault());
   $("copy").addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(lastText); $("copied").textContent = "Gekopieerd!"; }
     catch (e) { $("copied").textContent = "Kopiëren lukte niet. Selecteer de tabel en kopieer zelf."; }
   });
   $("print").addEventListener("click", () => window.print());
-  sync();
-  build();
+  $("edit").addEventListener("click", () => { i = 0; view("wiz"); renderStep(); });
+
+  /* --- start --- */
+  const q = new URLSearchParams(location.search).get("max");
+  if (q !== null && /^\d+$/.test(q) && +q <= 200) {
+    ans = { max: +q }; done = {}; i = 1; // max kwam van de homepage: eerste vraag overslaan
+    renderStep();
+  } else if (STEPS.every(s => ans[s.k] !== undefined)) {
+    showResult();
+  } else {
+    i = Math.max(0, STEPS.findIndex(s => ans[s.k] === undefined));
+    renderStep();
+  }
 }
 
 initHome();

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Push-up schema maken | Push-up Plan</title>
-<meta name="description" content="Maak een push-up schema op maat: sets, herhalingen en testweken voor 6 tot 12 weken.">
+<meta name="description" content="Beantwoord zes korte vragen en krijg een push-up schema op maat.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -21,39 +21,44 @@
 
 <main>
 <section><div class="wrap">
-  <h1 style="font-size:clamp(40px,7vw,72px);margin-bottom:24px">Jouw schema</h1>
-  <div class="main">
-    <form class="card form" id="form" novalidate>
-      <h2 style="font-size:30px">Jouw gegevens</h2>
-      <label class="f"><span>Max push-ups in één keer</span><input id="max" type="number" inputmode="numeric" min="0" max="200" value="10"><small>Alleen goede push-ups tellen.</small></label>
-      <label class="f"><span>Gewicht (kg)</span><input id="kg" type="number" inputmode="decimal" min="25" max="250" placeholder="bijv. 70"><small>Niet verplicht. Laat zien hoeveel kilo je per push-up duwt.</small></label>
-      <label class="f"><span>Leeftijd</span><input id="age" type="number" inputmode="numeric" min="8" max="99" placeholder="bijv. 16"></label>
-      <div class="f"><span>Trainingen per week</span><div class="seg" id="days"><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
-      <div class="f"><span>Hoe lang</span><div class="seg" id="weeks"><button type="button" data-v="6">6 wk</button><button type="button" data-v="8">8 wk</button><button type="button" data-v="10">10 wk</button><button type="button" data-v="12">12 wk</button></div></div>
-      <label class="chk"><input type="checkbox" id="inj"><span>Ik heb (of had kort geleden) een blessure aan schouder, pols, elleboog of sleutelbeen</span></label>
-    </form>
+  <h1 class="sr">Push-up schema maken</h1>
+  <noscript><p>Zet JavaScript aan om je schema te maken.</p></noscript>
 
-    <div aria-live="polite">
-      <div class="card stats" style="margin-bottom:16px">
-        <div><div class="muted">Start per set</div><div class="num" id="hStart">–</div></div>
-        <div><div class="muted">Laatste week per set</div><div class="num" id="hEnd">–</div></div>
-        <div><div class="muted">Verwachte max aan het eind</div><div class="num acc" id="hGoal">–</div></div>
+  <!-- Stap voor stap vragen -->
+  <div class="wiz" id="wiz">
+    <div class="top">
+      <button class="back" id="back" type="button" aria-label="Vorige vraag" hidden>←</button>
+      <div class="prog" id="prog" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bar"></i></div>
+    </div>
+    <div id="stage"></div>
+    <div class="foot">
+      <button class="btn ghost" id="skip" type="button" hidden>Overslaan</button>
+      <button class="btn" id="next" type="button" disabled>Doorgaan</button>
+    </div>
+  </div>
+
+  <!-- Eindresultaat -->
+  <div id="result" hidden>
+    <h2 id="planTitle">Je schema</h2>
+    <p class="muted" id="planSub"></p>
+    <div class="card stats">
+      <div><div class="muted">Start per set</div><div class="num" id="hStart">–</div></div>
+      <div><div class="muted">Laatste week per set</div><div class="num" id="hEnd">–</div></div>
+      <div><div class="muted">Verwachte max aan het eind</div><div class="num acc" id="hGoal">–</div></div>
+    </div>
+    <div id="notes"></div>
+    <div class="card">
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th><span class="sr">Gedaan</span></th><th>Week</th><th>Per training</th><th>Extra</th></tr></thead>
+          <tbody id="tb"></tbody>
+        </table>
       </div>
-      <div id="notes"></div>
-      <div class="card">
-        <h2 id="planTitle" style="font-size:32px">Je schema</h2>
-        <p class="muted" id="planSub"></p>
-        <div class="tablewrap">
-          <table>
-            <thead><tr><th><span class="sr" style="position:absolute;left:-9999px">Gedaan</span></th><th>Week</th><th>Per training</th><th>Extra</th></tr></thead>
-            <tbody id="tb"></tbody>
-          </table>
-        </div>
-        <div class="tools">
-          <button class="btn" type="button" id="copy">Kopieer schema</button>
-          <button class="btn ghost" type="button" id="print">Print</button>
-          <span class="muted" id="copied"></span>
-        </div>
+      <div class="tools">
+        <button class="btn" type="button" id="copy">Kopieer schema</button>
+        <button class="btn ghost" type="button" id="print">Print</button>
+        <button class="btn ghost" type="button" id="edit">Antwoorden aanpassen</button>
+        <span class="muted" id="copied"></span>
       </div>
     </div>
   </div>
